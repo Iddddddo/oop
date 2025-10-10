@@ -5,6 +5,8 @@ import src.Circle;
 import src.Line;
 import src.Rectangle;
 import src.Triangle;
+import src.Ring;
+import src.House;
 
 public class Window {
     
@@ -16,6 +18,8 @@ public class Window {
     private JButton but2 = new JButton("Circle");
     private JButton but3 = new JButton("Rectangle");
     private JButton but4 = new JButton("Triangle");
+    private JButton but18 = new JButton("Ring");
+    private JButton but19 = new JButton("House");
 
     private JButton but5 = new JButton("create");
     private JButton but6 = new JButton("move");
@@ -66,6 +70,10 @@ public class Window {
     private Rectangle [] rectangles = null;
     private JPanel triangle = null;
     private Triangle [] triangles = null;
+    private JPanel ring = null;
+    private Ring [] rings = null;
+    private JPanel house = null;
+    private House [] houses = null;
 
     private Window(){
         f.setLayout(new BorderLayout());
@@ -84,7 +92,7 @@ public class Window {
         return p;
     }
 
-    private JPanel buttonPanel(){ // Область кнопокаа
+    private JPanel buttonPanel(){ // Область кнопок
         JPanel p = new JPanel();
         p.setLayout(new GridLayout(16, 1));
         p.setPreferredSize(new Dimension(120, 360));
@@ -115,6 +123,8 @@ public class Window {
                 bP.add(but2);
                 bP.add(but3);
                 bP.add(but4);
+                bP.add(but18);
+                bP.add(but19);
             }
             bP.revalidate();
             bP.repaint();
@@ -161,6 +171,32 @@ public class Window {
 
         but4.addActionListener( e -> {
             obj = 4;
+            bP.removeAll();
+            bP.add(but5);
+            bP.add(but6);
+            bP.add(but7);
+            bP.add(but8);
+            bP.add(Box.createVerticalGlue());
+            bP.add(but0);
+            bP.revalidate();
+            bP.repaint();
+        });
+
+        but18.addActionListener( e -> {
+            obj = 5;
+            bP.removeAll();
+            bP.add(but5);
+            bP.add(but6);
+            bP.add(but7);
+            bP.add(but8);
+            bP.add(Box.createVerticalGlue());
+            bP.add(but0);
+            bP.revalidate();
+            bP.repaint();
+        });
+
+        but19.addActionListener( e -> {
+            obj = 6;
             bP.removeAll();
             bP.add(but5);
             bP.add(but6);
@@ -220,7 +256,7 @@ public class Window {
             m = 1;
             site = d*10+obj;
             bP.removeAll();
-            if (site == 11 || site == 13) {
+            if (site == 11 || site == 13 || site == 15) {
                 bP.add(but11);
                 bP.add(but12);
                 bP.add(label1);
@@ -233,6 +269,11 @@ public class Window {
                 bP.add(X2);
                 Y2.setToolTipText("y2");
                 bP.add(Y2);
+                if (site == 15) {
+                    bP.add(label4);
+                    RADIUS.setToolTipText("inner radius");
+                    bP.add(RADIUS);
+                }
             }
             else if (site == 12) {
                 bP.add(but11);
@@ -263,6 +304,20 @@ public class Window {
                 RADIUS.setToolTipText("height");
                 bP.add(RADIUS);
             }
+            else if (site == 16) {
+                bP.add(but11);
+                bP.add(but12);
+                bP.add(label3);
+                X1.setToolTipText("x");
+                bP.add(X1);
+                Y1.setToolTipText("y"); 
+                bP.add(Y1);
+                bP.add(label2);
+                X2.setToolTipText("width");
+                bP.add(X2);
+                Y2.setToolTipText("height");
+                bP.add(Y2);
+            }
             else if (d == 2) {
                 bP.add(but13);
                 bP.add(but14);
@@ -271,7 +326,7 @@ public class Window {
                 Y1.setToolTipText("delta y"); 
                 bP.add(Y1);
             }
-            else if (site == 31 || site == 33 || site == 34) {
+            else if (site == 31 || site == 33 || site == 34 || site == 35 || site == 36) {
                 bP.add(but15);
                 bP.add(but16);
                 X1.setToolTipText("new x");
@@ -299,13 +354,16 @@ public class Window {
             m = 2;
             site = d*10+obj;
             bP.removeAll();
-            if (site == 11 || site == 13) {
+            if (site == 11 || site == 13 || site == 15) {
                 bP.add(but11);
             }
             else if (site == 12) {
                 bP.add(but11);
             }
             else if (site == 14) {
+                bP.add(but11);
+            }
+            else if (site == 16) {
                 bP.add(but11);
             }
             else if (d == 2) {
@@ -316,7 +374,7 @@ public class Window {
                 Y1.setToolTipText("delta y"); 
                 bP.add(Y1);
             }
-            else if (site == 31 || site == 33 || site == 34) {
+            else if (site == 31 || site == 33 || site == 34 || site == 35 || site == 36) {
                 bP.add(but15);
             }
             else if (site == 32) {
@@ -399,7 +457,7 @@ public class Window {
             }
             else if (obj == 4) {
                 if ( m == 1 ) {
-                    triangle = new Triangle(ch1, ch2, ch3, ch4, ch5, Color.gray);
+                    triangle = new Triangle(ch1, ch2, ch3, ch4, ch5, ch1, Color.gray);
                     cP.add(triangle, BorderLayout.CENTER);
                     cP.revalidate();
                 }
@@ -411,8 +469,49 @@ public class Window {
                         ch3 = 50 + (int) (Math.random() * 750);
                         ch4 = 50 + (int) (Math.random() * 750);
                         ch5 = 50 + (int) (Math.random() * 750);
-                        triangles[i] = new Triangle(ch1, ch2, ch3, ch4, ch5, Color.gray);
+                        triangles[i] = new Triangle(ch1, ch2, ch3, ch4, ch5, ch1, Color.gray);
                         cP.add(triangles[i], BorderLayout.CENTER);
+                        cP.validate();
+                        cP.repaint();
+                    }
+                }
+            }
+            else if (obj == 5) {
+                if ( m == 1 ) {
+                    int innerRadius = ch3 / 2;
+                    ring = new Ring(ch1, ch2, ch3, innerRadius, Color.ORANGE);
+                    cP.add(ring, BorderLayout.CENTER);
+                    cP.revalidate();
+                }
+                else if ( m == 2 ) {
+                    rings = new Ring[10];
+                    for (int i = 0; i < 10; i++) {
+                        ch1 = 50 + (int) (Math.random() * 750);
+                        ch2 = 50 + (int) (Math.random() * 750);
+                        ch3 = 50 + (int) (Math.random() * 200);
+                        int innerRadius = ch3 / 2;
+                        rings[i] = new Ring(ch1, ch2, ch3, innerRadius, Color.ORANGE);
+                        cP.add(rings[i], BorderLayout.CENTER);
+                        cP.validate();
+                        cP.repaint();
+                    }
+                }
+            }
+            else if (obj == 6) {
+                if ( m == 1 ) {
+                    house = new House(ch1, ch2, ch3, ch4, Color.GREEN);
+                    cP.add(house, BorderLayout.CENTER);
+                    cP.revalidate();
+                }
+                else if ( m == 2 ) {
+                    houses = new House[10];
+                    for (int i = 0; i < 10; i++) {
+                        ch1 = 50 + (int) (Math.random() * 750);
+                        ch2 = 50 + (int) (Math.random() * 750);
+                        ch3 = 50 + (int) (Math.random() * 200);
+                        ch4 = 50 + (int) (Math.random() * 200);
+                        houses[i] = new House(ch1, ch2, ch3, ch4, Color.GREEN);
+                        cP.add(houses[i], BorderLayout.CENTER);
                         cP.validate();
                         cP.repaint();
                     }
@@ -469,8 +568,37 @@ public class Window {
                     x2 = Integer.parseInt(X2.getText().trim());
                     y2 = Integer.parseInt(Y2.getText().trim());
                     r = Integer.parseInt(RADIUS.getText().trim());
-                    triangle = new Triangle(x1, y1, x2, y2, r);
+                    triangle = new Triangle(x1, y1, x2, y2, y2, r);
                     cP.add(triangle, BorderLayout.CENTER);
+                    cP.revalidate();
+                } 
+                catch (NumberFormatException err) {
+                    JOptionPane.showMessageDialog(f, "Input error: " + err);
+                }
+            }
+            else if ( obj == 5 ) {
+                try {
+                    x1 = Integer.parseInt(X1.getText().trim());
+                    y1 = Integer.parseInt(Y1.getText().trim());
+                    x2 = Integer.parseInt(X2.getText().trim());
+                    y2 = Integer.parseInt(Y2.getText().trim());
+                    r = Integer.parseInt(RADIUS.getText().trim());
+                    ring = new Ring(x1, y1, x2, r);
+                    cP.add(ring, BorderLayout.CENTER);
+                    cP.revalidate();
+                } 
+                catch (NumberFormatException err) {
+                    JOptionPane.showMessageDialog(f, "Input error: " + err);
+                }
+            }
+            else if ( obj == 6 ) {
+                try {
+                    x1 = Integer.parseInt(X1.getText().trim());
+                    y1 = Integer.parseInt(Y1.getText().trim());
+                    x2 = Integer.parseInt(X2.getText().trim());
+                    y2 = Integer.parseInt(Y2.getText().trim());
+                    house = new House(x1, y1, x2, y2, Color.GREEN);
+                    cP.add(house, BorderLayout.CENTER);
                     cP.revalidate();
                 } 
                 catch (NumberFormatException err) {
@@ -562,6 +690,50 @@ public class Window {
                     if ( triangles != null ) {
                         for (int i = 0; i < 10; i++) {
                             triangles[i].MoveTo(dx, dy);
+                            cP.repaint();
+                        }
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
+            else if ( obj == 5 ) {
+                if ( m == 1 ) {
+                    if ( ring != null) {
+                        ((Ring) ring).MoveTo(dx, dy);
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Ring is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( rings != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            rings[i].MoveTo(dx, dy);
+                            cP.repaint();
+                        }
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
+            else if ( obj == 6 ) {
+                if ( m == 1 ) {
+                    if ( house != null) {
+                        ((House) house).MoveTo(dx, dy);
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "House is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( houses != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            houses[i].MoveTo(dx, dy);
                             cP.repaint();
                         }
                     }
@@ -668,6 +840,50 @@ public class Window {
                     }
                 }
             }
+            else if ( obj == 5 ) {
+                if ( m == 1 ) {
+                    if ( ring != null) {
+                        ((Ring) ring).MoveTo(dx, dy);
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Ring is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( rings != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            rings[i].MoveTo(dx, dy);
+                            cP.repaint();
+                        }
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
+            else if ( obj == 6 ) {
+                if ( m == 1 ) {
+                    if ( house != null) {
+                        ((House) house).MoveTo(dx, dy);
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "House is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( houses != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            houses[i].MoveTo(dx, dy);
+                            cP.repaint();
+                        }
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
         });
 
         but15.addActionListener( e -> { // change random
@@ -754,6 +970,50 @@ public class Window {
                     if ( triangles != null ) {
                         for (int i = 0; i < 10; i++) {
                             triangles[i].chSize(dx, dy);
+                            cP.repaint();
+                        }
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
+            else if ( obj == 5 ) {
+                if ( m == 1 ) {
+                    if ( ring != null) {
+                        ((Ring) ring).changeRadii(dx, dy);
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Ring is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( rings != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            rings[i].changeRadii(dx, dy);
+                            cP.repaint();
+                        }
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
+            else if ( obj == 6 ) {
+                if ( m == 1 ) {
+                    if ( house != null) {
+                        ((House) house).changeSize(dx, dy);
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "House is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( houses != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            houses[i].changeSize(dx, dy);
                             cP.repaint();
                         }
                     }
@@ -852,6 +1112,50 @@ public class Window {
                     if ( triangles != null ) {
                         for (int i = 0; i < 10; i++) {
                             triangles[i].chSize(dx, dy);
+                            cP.repaint();
+                        }
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
+            else if ( obj == 5 ) {
+                if ( m == 1 ) {
+                    if ( ring != null) {
+                        ((Ring) ring).changeRadii(dx, dy);
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Ring is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( rings != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            rings[i].changeRadii(dx, dy);
+                            cP.repaint();
+                        }
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
+            else if ( obj == 6 ) {
+                if ( m == 1 ) {
+                    if ( house != null) {
+                        ((House) house).changeSize(dx, dy);
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "House is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( houses != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            houses[i].changeSize(dx, dy);
                             cP.repaint();
                         }
                     }
@@ -967,12 +1271,66 @@ public class Window {
                     }
                 }
             }
+            else if ( obj == 5 ) {
+                if ( m == 1 ) {
+                    if ( ring != null) {
+                        cP.remove(ring);
+                        ring = null;
+                        cP.revalidate();
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Ring is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( rings != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            cP.remove(rings[i]);
+                        }
+                        rings = null;
+                        cP.revalidate();
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
+            else if ( obj == 6 ) {
+                if ( m == 1 ) {
+                    if ( house != null) {
+                        cP.remove(house);
+                        house = null;
+                        cP.revalidate();
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "House is not exist!");
+                    }
+                }
+                else if ( m == 2 ) {
+                    if ( houses != null ) {
+                        for (int i = 0; i < 10; i++) {
+                            cP.remove(houses[i]);
+                        }
+                        houses = null;
+                        cP.revalidate();
+                        cP.repaint();
+                    }
+                    else {
+                        JOptionPane.showMessageDialog(f, "Massive is not exist!");
+                    }
+                }
+            }
         });
 
         p.add(but1);
         p.add(but2);
         p.add(but3);
         p.add(but4);
+        p.add(but18);
+        p.add(but19);
         return p;
     }
 
